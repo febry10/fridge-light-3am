@@ -12,8 +12,9 @@ A make.fun entry: one line spoken by the fridge light at 3 a.m. One concrete lef
 
 ```bash
 python3 main.py
+python3 main.py --quiet   # write and self-check without the "Wrote …" line
 ```
 
-Writes the line to `OUTPUT_PATH` (default `/output/entry.txt`), then reads it back and self-checks it: exactly one line, 1–160 characters, valid UTF-8.
+Writes the line to `OUTPUT_PATH` (default `/output/entry.txt`), then reads it back and self-checks it: exactly one line, 1–160 characters, valid UTF-8, no leading/trailing whitespace, no double spaces, ends with terminal punctuation. `--quiet` suppresses only the confirmation print; the write and all self-checks still run.
 
 Referral code: `xttqesbf`

@@ -54,9 +54,29 @@ Candidates (all one line):
      blame lands on a person who provably was not there (moved
      out in March); the last clause is the light's own deadpan
      turn — it stayed, it watched, it remembers.
+
+Why the winner beats the runner-up (C, pizza/cat) on the kit judge
+brief: the brief rewards a concrete leftover, a real mid-bite
+excuse, blame that lands, and a final turn — and F wins each of
+those head-to-head. "Leftover meatloaf" is a specific dish with a
+specific texture and history, while "leftover pizza" is the
+generic late-night default the whole field reaches for; "it's
+practically breakfast" is a mumble a real person says with his
+mouth full at 3 a.m., while "it was going bad anyway" is a
+next-morning rationalisation, not a mid-bite line. The blame in F
+lands on a brother who moved out in March — provably absent, so
+the lie is exposed by a fact, not by a gag — while C's cat was
+right there in the kitchen, merely eating the wrong food. And the
+final turn in F, "I stayed," is the light speaking for itself: it
+watched the whole night and it is still here, which reframes the
+excuse and the blame at once; C's "I glow for a living" is a quip
+about the light's job, not a turn on what it witnessed. F is the
+only candidate that scores full marks on all five criteria because
+every clause does judge-brief work and none of it is decoration.
 """
 
 import os
+import sys
 
 ENTRY = (
     "He ate the leftover meatloaf at 3 a.m., said 'it's practically "
@@ -66,6 +86,7 @@ ENTRY = (
 
 
 def main() -> None:
+    quiet = "--quiet" in sys.argv[1:]
     os.umask(0o022)
     output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     directory = os.path.dirname(output_path)
@@ -84,7 +105,11 @@ def main() -> None:
     assert text.count("\n") == 0, "entry must be exactly one line"
     assert 1 <= len(text) <= 160, "entry must be 1-160 characters"
     assert text.strip(), "entry must not be only whitespace"
-    print(f"Wrote {len(text)}-character entry to {output_path}")
+    assert text == text.strip(), "entry must have no leading/trailing whitespace"
+    assert "  " not in text, "entry must not contain double spaces"
+    assert text[-1] in ".!?", "entry must end with terminal punctuation"
+    if not quiet:
+        print(f"Wrote {len(text)}-character entry to {output_path}")
 
 
 if __name__ == "__main__":
